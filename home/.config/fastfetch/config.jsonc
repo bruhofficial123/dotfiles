@@ -12,7 +12,7 @@
     { "type": "shell",    "key": " " },
     { "type": "cpu",      "key": " ", "format": "{name}" },
     { "type": "gpu",      "key": "󰢮 ", "format": "{name}" },
-    { "type": "memory",   "key": " " },
+    { "type": "memory",   "key": "󰍛 " },
     { "type": "disk",     "key": " ", "folders": "/" },
     { "type": "uptime",   "key": " " },
     "break",
