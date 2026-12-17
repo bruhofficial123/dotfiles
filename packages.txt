@@ -1,0 +1,55 @@
+# Compositor + shell
+hyprland
+noctalia
+uwsm
+xdg-desktop-portal-hyprland
+mpvpaper
+ffmpeg
+# Look
+papirus-icon-theme
+bibata-cursor-theme
+inter-font
+ttf-jetbrains-mono-nerd
+adw-gtk-theme
+qt6ct
+nwg-look
+# Terminal
+kitty
+starship
+fastfetch
+btop
+# Preset utilities
+grim
+slurp
+wl-clipboard
+hyprpicker
+swash
+qview
+gnome-calculator
+gnome-text-editor
+xorg-xhost
+brightnessctl
+dolphin
+# Apps
+steam
+prismlauncher
+heroic-games-launcher-bin
+vesktop-bin
+tailscale
+nodejs
+npm
+python
+python-pip
+docker
+git
+github-cli
+# Safe pentest tools
+nmap
+wireshark-qt
+sqlmap
+john
+hashcat
+aircrack-ng
+nikto
+# AUR (install with paru): google-chrome visual-studio-code-bin spotify spicetify-cli
+# Flatpak: flatpak install flathub org.vinegarhq.Sober

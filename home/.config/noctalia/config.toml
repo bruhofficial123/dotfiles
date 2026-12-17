@@ -1,0 +1,234 @@
+# Noctalia 5.8: macOS 26 "Tahoe" style rice (base: CachyOS cachyos-hypr-noctalia preset)
+# Reference: https://docs.noctalia.dev/noctalia/
+
+[accessibility]
+ui_scale = 1.0
+
+# ── Menu bar: Tahoe-style fully transparent, auto-hide, monochrome icon-only right side ──
+[bar.default]
+position = "top"
+thickness = 30
+radius = 0
+concave_edge_corners = false
+margin_edge = 0
+margin_ends = 0
+padding = 14
+widget_spacing = 6
+scale = 1.0
+font_scale = 1.0
+background_opacity = 0.0
+compositor_blur = false
+shadow = false
+capsule = false
+hover_highlight = true
+auto_hide = true
+auto_hide_delay_ms = 400
+auto_hide_reserve_space = true
+show_on_workspace_switch = true
+
+start  = [ "launcher", "active_window" ]
+center = [ "workspaces" ]
+end    = [ "tray", "group:more", "volume", "network", "battery", "clock" ]
+
+    # Hover-expand group: shows only its first icon; hovering unfolds the rest.
+    [[bar.default.capsule_group]]
+    id = "more"
+    members = [ "control-center", "notifications", "sysmon_cpu", "sysmon_ram", "temp", "session" ]
+    accordion = true
+    accordion_delay_ms = 120
+    accordion_duration = 260
+    border = ""
+    fill = "surface_container"
+    opacity = 0.0
+    padding = 4.0
+
+# ── Dock: Liquid Glass pill, auto-hide, macOS magnification ──
+[dock]
+enabled = true
+position = "bottom"
+icon_size = 48
+icon_shadow = true
+item_spacing = 8
+main_axis_padding = 12
+cross_axis_padding = 8
+background_opacity = 0.30
+compositor_blur = true
+border = "outline_variant"
+border_width = 1.0
+radius = 26
+margin_edge = 8
+shadow = true
+show_running = true
+show_dots = true
+show_instance_count = false
+auto_hide = true
+reserve_space = false
+magnification = true
+magnification_scale = 1.6
+active_scale = 1.0
+inactive_scale = 1.0
+active_opacity = 1.0
+inactive_opacity = 1.0
+launcher_position = "none"
+pinned = [ "org.kde.dolphin", "google-chrome", "kitty", "com.microsoft.VSCode", "vesktop", "spotify", "steam", "heroic", "org.prismlauncher.PrismLauncher", "org.vinegarhq.Sober" ]
+
+[theme]
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "gtk3", "gtk4", "kitty", "qt", "alacritty" ]
+
+[wallpaper]
+enabled = true
+fill_mode = "crop"
+transition = [ "fade", "disc", "zoom" ]
+transition_duration = 900
+directory = "~/Pictures/Wallpapers"
+
+[wallpaper.default]
+path = "~/Pictures/Wallpapers/Tahoe-Glass-Dark.png"
+
+[shell]
+font_family = "Inter"
+clipboard_image_action_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+launch_apps_as_systemd_services = true
+polkit_agent = true
+settings_show_advanced = true
+
+    [shell.animation]
+    enabled = true
+    speed = 1.0
+
+    [shell.greeter_sync]
+    auto_sync = false
+
+    [shell.panel]
+    transparency_mode = "glass"
+    borders = true
+    border_color = "outline_variant"
+    border_width = 1.0
+    shadow = true
+    launcher_placement = "floating"
+    launcher_position = "center"
+    control_center_placement = "attached"
+    open_near_click_control_center = true
+    session_placement = "floating"
+    session_position = "center"
+
+    [shell.launcher]
+    layout = "simple"
+    categories = false
+    show_app_origin_indicator = false
+
+    [shell.window_switcher]
+    style = "icons"
+    mru = true
+
+    [shell.shadow]
+    direction = "down"
+    alpha = 0.45
+
+    [shell.screenshot]
+    copy_to_clipboard = false
+    pipe_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
+    pipe_to_command = true
+    save_to_file = false
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "logout"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "2"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "lock_and_suspend"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "3"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 3.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
+
+[system.monitor]
+gpu_poll_seconds = 3
+
+# ── Widgets (monochrome: everything uses on_surface_variant) ──
+[widget.launcher]
+glyph = "brand-apple"
+color = "on_surface"
+
+[widget.active_window]
+show_empty_label = false
+
+[widget.workspaces]
+style = "minimal"
+show_labels = true
+hide_empty_workspaces = false
+labels_only_when_occupied = false
+capsule = false
+[widget.tray]
+drawer = true
+capsule = false
+
+[widget.control-center]
+color = "on_surface"
+
+[widget.notifications]
+color = "on_surface"
+
+[widget.sysmon_cpu]
+type = "sysmon"
+stat = "cpu_usage"
+glyph = "cpu"
+color = "on_surface"
+peek = true
+
+[widget.sysmon_ram]
+type = "sysmon"
+stat = "ram_used"
+glyph = "cpu-2"
+color = "on_surface"
+peek = true
+
+[widget.temp]
+color = "on_surface"
+peek = true
+
+[widget.session]
+color = "on_surface"
+
+[widget.volume]
+color = "on_surface"
+
+[widget.network]
+color = "on_surface"
+show_label = false
+
+[widget.battery]
+color = "on_surface"
+
+[widget.clock]
+color = "on_surface"
+format = "{:%a %d %b  %I:%M %p}"

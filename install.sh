@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Restore the macOS-26-style Hyprland + Noctalia rice on a fresh CachyOS (keeps Plasma).
+# Usage: bash install.sh          (asks for sudo for packages)
+set -euo pipefail
+R="$(cd "$(dirname "$0")" && pwd)"
+[[ $EUID -ne 0 ]] || { echo "Run as your user, not root"; exit 1; }
+mapfile -t PKGS < <(grep -vE '^\s*(#|$)' "$R/packages.txt")
+sudo pacman -Syu --needed "${PKGS[@]}"
+command -v paru >/dev/null && paru -S --needed spicetify-cli || true
+BK="$HOME/.config-backup-$(date +%Y%m%d-%H%M%S)"; mkdir -p "$BK"
+cd "$R/home"
+find . -type f | while read -r f; do
+  t="$HOME/${f#./}"
+  [[ -e $t ]] && { mkdir -p "$BK/$(dirname "${f#./}")"; cp -a "$t" "$BK/${f#./}"; }
+  mkdir -p "$(dirname "$t")"; cp -a "$f" "$t"
+done
+sed -i "s|__HOME__/|$HOME/|g" "$HOME/.config/qt6ct/qt6ct.conf"
+chmod +x "$HOME/.local/bin/livewall"; fc-cache -f >/dev/null
+echo "Done. Old files backed up to $BK. Log out and pick 'Hyprland (uwsm-managed)'."

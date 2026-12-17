@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Copy the live rice configs from $HOME into this repo. Run, then: git add -A && git commit && git push
+set -euo pipefail
+R="$(cd "$(dirname "$0")" && pwd)"
+c() { mkdir -p "$R/home/$(dirname "$1")"; cp -a "$HOME/$1" "$R/home/$1"; }
+rm -rf "$R/home"
+c .config/hypr
+c .config/noctalia/config.toml
+c .config/kitty/kitty.conf
+c .config/uwsm/env
+c .config/qt6ct/qt6ct.conf
+c .config/fastfetch/config.jsonc
+c .config/fontconfig/fonts.conf
+c .config/starship.toml
+c .config/chrome-flags.conf
+c .config/fish/config.fish
+c .config/xdg-desktop-portal 2>/dev/null || true
+c .local/bin/livewall
+c Pictures/Wallpapers/Tahoe-Glass-Dark.png
+# make home-dir paths portable
+sed -i "s|$HOME/|__HOME__/|g" "$R/home/.config/qt6ct/qt6ct.conf"
+echo "synced into $R/home"

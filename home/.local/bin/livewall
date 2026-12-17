@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# livewall <video file>   start a live (video) wallpaper with mpvpaper
+# livewall off            stop it and return to the Noctalia static wallpaper
+# Theme colors follow the video: a frame is extracted and handed to Noctalia.
+set -euo pipefail
+pkill -x mpvpaper 2>/dev/null || true
+if [[ $# -eq 0 || $1 == off ]]; then echo "live wallpaper off"; exit 0; fi
+v=$(realpath -- "$1"); [[ -f $v ]] || { echo "no such file: $1"; exit 1; }
+frame="$HOME/Pictures/Wallpapers/.livewall-frame.png"
+ffmpeg -loglevel error -y -ss 1 -i "$v" -frames:v 1 "$frame"
+noctalia msg wallpaper-set "$frame" || true          # regenerate colors from the video
+# -p: pause when covered by windows (saves iGPU/battery); bottom layer sits above Noctalia's wallpaper
+setsid -f mpvpaper -p -a FULL -l bottom \
+  -o "no-audio loop hwdec=auto panscan=1.0 video-sync=display-resample profile=fast" \
+  '*' "$v" >/dev/null 2>&1
+echo "live wallpaper: $v"
