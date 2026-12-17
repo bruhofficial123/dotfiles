@@ -15,6 +15,7 @@ c .config/starship.toml
 c .config/chrome-flags.conf
 c .config/fish/config.fish
 c .config/xdg-desktop-portal 2>/dev/null || true
+c .config/Code/User/settings.json
 c .local/bin/livewall
 c Pictures/Wallpapers/Tahoe-Glass-Dark.png
 # make home-dir paths portable

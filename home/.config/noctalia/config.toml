@@ -232,3 +232,74 @@ color = "on_surface"
 [widget.clock]
 color = "on_surface"
 format = "{:%a %d %b  %I:%M %p}"
+
+# ── Notifications: glass cards top-right under the menu bar ──
+[notification]
+background_opacity = 0.78
+border = true
+border_color = "outline_variant"
+border_width = 1
+offset_x = 12
+offset_y = 38
+group_by_app = true
+
+# ── Lock screen: Tahoe-style big clock over blurred desktop ──
+[lockscreen]
+enabled = true
+blurred_desktop = true
+blur_intensity = 0.7
+tint_intensity = 0.25
+tint_color = "surface"
+transition = [ "fade" ]
+transition_duration = 450
+
+[lockscreen_widgets]
+enabled = true
+widget_order = [ "date_line", "big_time" ]
+
+    [lockscreen_widgets.widget.date_line]
+    type = "clock"
+    output = "eDP-1"
+    cx = 960.0
+    cy = 150.0
+    scale = 1.3
+    rotation = 0.0
+
+        [lockscreen_widgets.widget.date_line.settings]
+        format = "{:%A, %d %B}"
+        background_opacity = 0.0
+
+    [lockscreen_widgets.widget.big_time]
+    type = "clock"
+    output = "eDP-1"
+    cx = 960.0
+    cy = 290.0
+    scale = 4.5
+    rotation = 0.0
+
+        [lockscreen_widgets.widget.big_time.settings]
+        format = "{:%I:%M}"
+        background_opacity = 0.0
+
+# ── Idle: lock at 5 min, screen off at 5.5 min (MacBook-like) ──
+[idle.behavior.lock]
+timeout = 300
+action = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 330
+action = "screen_off"
+enabled = true
+
+# ── Night Shift: fixed schedule, no geolocation ──
+[nightlight]
+enabled = true
+temperature_day = 6500
+temperature_night = 4500
+
+[location]
+auto_locate = false
+custom_schedule = true
+sunset = "19:00"
+sunrise = "07:00"
