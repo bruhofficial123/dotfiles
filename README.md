@@ -28,6 +28,9 @@ After the first login, enable the Noctalia plugins:
     noctalia msg plugins enable omerfuyar/overview
     noctalia msg plugins enable fr4j4/hyprland-minimize
 
+## Update everything
+    bash ~/dotfiles/setup/04-update.sh   # packages, AUR, flatpaks, hyprbars rebuild, Spicetify, reboot check
+
 ## Save changes
     ~/dotfiles/sync.sh && cd ~/dotfiles && git add -A && git commit -m "update rice" && git push
 

@@ -6,7 +6,7 @@ set -euo pipefail
 [[ $EUID -ne 0 ]] || { echo "Run without sudo: bash $0"; exit 1; }
 
 echo ">>> Installing hyprpm (plugin manager), Mission Center (task manager), Sushi (Quick Look)"
-sudo pacman -S --needed hyprpm mission-center sushi
+sudo pacman -S --needed hyprpm mission-center sushi cmake meson cpio
 
 echo ">>> Building the hyprbars plugin (traffic-light buttons). This takes a few minutes."
 hyprpm update
