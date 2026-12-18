@@ -16,6 +16,7 @@ Plasma stays installed as a fallback session.
 - Minimize: Super+M / 3-finger swipe down, restore Super+Shift+M, restore all Super+Ctrl+M (`fr4j4/hyprland-minimize`)
 - Snap layouts: Super+Alt+arrows (halves/maximize), Super+Alt+U/I/J/K (quarters)
 - Screenshots: Super+Shift+3 full, 4 region, 5 annotate
+- Full screen (Super+F / F11 / 4-finger up) moves the app to its own desktop, like macOS; it goes back when you leave full screen
 - Trackpad: 3-finger left/right switches desktops, 4-finger pinch opens the launcher; 4 fingers up/down/left = fullscreen/close/float
 - Traffic-light title bars (hyprbars), Mission Center, Quick Look (Sushi): `bash setup/03-macos-windows-features.sh`
 

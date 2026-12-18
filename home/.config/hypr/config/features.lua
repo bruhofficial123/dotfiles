@@ -108,6 +108,40 @@ hl.gesture({ fingers = 4, direction = "up",         action = "fullscreen" })
 hl.gesture({ fingers = 4, direction = "left",       action = "float" })
 
 ------------------------------
+---- macOS: full screen gets its own desktop
+------------------------------
+-- When a window goes true full screen (Super+F, F11, 4-finger swipe up, green button),
+-- it moves to the next empty desktop, so a 3-finger swipe goes between it and your desktop.
+-- Leaving full screen sends it back to the desktop it came from.
+-- Super+D (maximize) is unchanged and stays on the same desktop.
+local fsOrigin = {}   -- window address -> workspace id it came from
+local fsBusy = false
+
+hl.on("window.fullscreen", function(w)
+    if fsBusy then return end
+    w = w or hl.get_active_window()
+    if not w or not w.workspace or w.workspace.special then return end
+    local ws = w.workspace
+    if w.fullscreen == 2 then
+        if fsOrigin[w.address] or ws.name == "gaming" or (ws.windows or 0) <= 1 then return end
+        fsOrigin[w.address] = ws.id
+        fsBusy = true
+        hl.dispatch(hl.dsp.window.move({ workspace = "emptynm", window = "address:" .. w.address }))
+        fsBusy = false
+    elseif fsOrigin[w.address] then
+        local back = fsOrigin[w.address]
+        fsOrigin[w.address] = nil
+        fsBusy = true
+        hl.dispatch(hl.dsp.window.move({ workspace = back, window = "address:" .. w.address }))
+        fsBusy = false
+    end
+end)
+
+hl.on("window.destroy", function(w)
+    if w then fsOrigin[w.address] = nil end
+end)
+
+------------------------------
 ---- Traffic lights (hyprbars)
 ------------------------------
 -- Only active once the hyprbars plugin is installed (setup/03-macos-windows-features.sh)
