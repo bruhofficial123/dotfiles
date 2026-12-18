@@ -1,0 +1,147 @@
+-- "Best of macOS + Windows" features.
+-- Only adds binds on keys that were free; CachyOS default binds are untouched.
+-- Needs Noctalia plugins: omerfuyar/overview, fr4j4/hyprland-minimize
+
+local mainMod  = "SUPER"
+local noct     = "noctalia msg "
+local overview = noct .. "panel-toggle omerfuyar/overview:center"
+local minimize = noct .. "plugin fr4j4/hyprland-minimize:service all "
+
+local function run(cmd)
+    return function() hl.dispatch(hl.dsp.exec_cmd(cmd)) end
+end
+
+------------------------------
+---- macOS: Mission Control ---
+------------------------------
+hl.bind(mainMod .. " + O",  hl.dsp.exec_cmd(overview))
+hl.bind("XF86LaunchA",      hl.dsp.exec_cmd(overview))   -- Mission Control key, if the keyboard has one
+
+------------------------------
+---- macOS + Windows: minimize
+------------------------------
+hl.bind(mainMod .. " + M",             hl.dsp.exec_cmd(minimize .. "minimize"))      -- Cmd+M
+hl.bind(mainMod .. " + SHIFT + M",     hl.dsp.exec_cmd(minimize .. "restore-last"))
+hl.bind(mainMod .. " + CONTROL + M",   hl.dsp.exec_cmd(minimize .. "restore-all"))
+
+------------------------------
+---- Windows: snap layouts ----
+------------------------------
+-- SUPER+ALT+Left/Right = half, Up = maximize, Down = back to tiled
+-- SUPER+ALT+U / I / J / K = top-left / top-right / bottom-left / bottom-right quarter
+local GAP = 8
+
+local function snap(fx, fy, fw, fh)
+    return function()
+        local w = hl.get_active_window()
+        if not w then return end
+        local m = w.monitor or hl.get_active_monitor()
+        local scale = m.scale or 1
+        local mw, mh = m.width / scale, m.height / scale
+        if not w.floating then
+            hl.dispatch(hl.dsp.window.float({ action = "enable" }))
+        end
+        local x = math.floor(m.x + mw * fx + GAP)
+        local y = math.floor(m.y + mh * fy + GAP)
+        local width  = math.floor(mw * fw - GAP * 2)
+        local height = math.floor(mh * fh - GAP * 2)
+        hl.dispatch(hl.dsp.window.resize({ x = width, y = height }))
+        hl.dispatch(hl.dsp.window.move({ x = x, y = y }))
+    end
+end
+
+hl.bind(mainMod .. " + ALT + Left",  snap(0,   0,   0.5, 1))
+hl.bind(mainMod .. " + ALT + Right", snap(0.5, 0,   0.5, 1))
+hl.bind(mainMod .. " + ALT + Up",    snap(0,   0,   1,   1))
+hl.bind(mainMod .. " + ALT + Down",  hl.dsp.window.float({ action = "disable" }))
+hl.bind(mainMod .. " + ALT + U",     snap(0,   0,   0.5, 0.5))
+hl.bind(mainMod .. " + ALT + I",     snap(0.5, 0,   0.5, 0.5))
+hl.bind(mainMod .. " + ALT + J",     snap(0,   0.5, 0.5, 0.5))
+hl.bind(mainMod .. " + ALT + K",     snap(0.5, 0.5, 0.5, 0.5))
+
+-- Floating windows snap to screen edges and to each other while dragging
+hl.config({
+    general = {
+        snap = {
+            enabled = true,
+            window_gap = 12,
+            monitor_gap = 12,
+            respect_gaps = true,
+        },
+    },
+})
+
+------------------------------
+---- Screenshots -------------
+------------------------------
+-- macOS: SUPER+SHIFT+3 full screen, SUPER+SHIFT+4 region, SUPER+SHIFT+5 annotate (snipping tool)
+-- (SUPER+SHIFT+S stays the CachyOS scratchpad bind)
+local function code(d) return "code:" .. (9 + d) end
+hl.bind(mainMod .. " + SHIFT + " .. code(3), hl.dsp.exec_cmd(noct .. "screenshot-fullscreen"))
+hl.bind(mainMod .. " + SHIFT + " .. code(4), hl.dsp.exec_cmd(noct .. "screenshot-region"))
+hl.bind(mainMod .. " + SHIFT + " .. code(5), hl.dsp.exec_cmd(noct .. "screenshot-annotate"))
+
+------------------------------
+---- macOS trackpad ----------
+------------------------------
+hl.config({
+    input = {
+        touchpad = {
+            tap_and_drag = true,
+            drag_lock = 1,   -- lift a finger mid-drag without dropping the window
+        },
+    },
+    gestures = {
+        workspace_swipe_cancel_ratio = 0.15,
+        workspace_swipe_min_speed_to_force = 15,
+    },
+})
+-- 3 fingers left/right: switch desktop   3 fingers up: Mission Control
+-- 3 fingers down: minimize               4-finger pinch in: Launchpad
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+hl.gesture({ fingers = 3, direction = "up",         action = run(overview) })
+hl.gesture({ fingers = 3, direction = "down",       action = run(minimize .. "minimize") })
+hl.gesture({ fingers = 4, direction = "pinchin",    action = run(noct .. "panel-toggle launcher") })
+-- The old 3-finger actions moved to 4 fingers
+hl.gesture({ fingers = 4, direction = "down",       action = "close" })
+hl.gesture({ fingers = 4, direction = "up",         action = "fullscreen" })
+hl.gesture({ fingers = 4, direction = "left",       action = "float" })
+
+------------------------------
+---- Traffic lights (hyprbars)
+------------------------------
+-- Only active once the hyprbars plugin is installed (setup/03-macos-windows-features.sh)
+if hl.plugin and hl.plugin.hyprbars then
+    hl.config({
+        plugin = {
+            hyprbars = {
+                bar_height = 30,
+                bar_color = "rgba(1e1e2080)",
+                bar_blur = true,
+                bar_title_enabled = true,
+                bar_text_font = "Inter",
+                bar_text_size = 11,
+                bar_text_align = "center",
+                bar_buttons_alignment = "left",
+                bar_part_of_window = true,
+                bar_precedence_over_border = true,
+                bar_padding = 12,
+                bar_button_padding = 8,
+                on_double_click = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']],
+            },
+        },
+    })
+    -- Added right-to-left visually is not needed: with left alignment they appear in call order
+    hl.plugin.hyprbars.add_button({
+        bg_color = "rgb(ff5f57)", fg_color = "rgb(4d0000)", size = 13, icon = "",
+        action = "hyprctl dispatch 'hl.dsp.window.close()'",
+    })
+    hl.plugin.hyprbars.add_button({
+        bg_color = "rgb(febc2e)", fg_color = "rgb(5a3e00)", size = 13, icon = "",
+        action = minimize .. "minimize",
+    })
+    hl.plugin.hyprbars.add_button({
+        bg_color = "rgb(28c840)", fg_color = "rgb(004d00)", size = 13, icon = "",
+        action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']],
+    })
+end

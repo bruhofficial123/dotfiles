@@ -4,6 +4,8 @@
 hl.on("hyprland.start", function ()
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
     hl.exec_cmd("noctalia")
+    -- Load hyprpm plugins (hyprbars traffic lights), then re-read config so their settings apply
+    hl.exec_cmd("sh -c 'command -v hyprpm >/dev/null && hyprpm reload -n && hyprctl reload'")
     hl.exec_cmd("xhost +SI:localuser:root")
     -- Rice theming for GTK apps (icons, cursor, font, dark mode)
     hl.exec_cmd("gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'")

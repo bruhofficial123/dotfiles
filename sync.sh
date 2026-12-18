@@ -17,6 +17,7 @@ c .config/fish/config.fish
 c .config/xdg-desktop-portal 2>/dev/null || true
 c .config/Code/User/settings.json
 c .local/bin/livewall
+c .local/share/kio/servicemenus/quicklook.desktop
 c Pictures/Wallpapers/Tahoe-Glass-Dark.png
 # make home-dir paths portable
 sed -i "s|$HOME/|__HOME__/|g" "$R/home/.config/qt6ct/qt6ct.conf"

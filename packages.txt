@@ -51,5 +51,8 @@ john
 hashcat
 aircrack-ng
 nikto
+hyprpm
+mission-center
+sushi
 # AUR (install with paru): google-chrome visual-studio-code-bin spotify spicetify-cli
 # Flatpak: flatpak install flathub org.vinegarhq.Sober
