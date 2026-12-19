@@ -56,3 +56,7 @@ mission-center
 sushi
 # AUR (install with paru): google-chrome visual-studio-code-bin spotify spicetify-cli
 # Flatpak: flatpak install flathub org.vinegarhq.Sober
+# Extras (setup/05-extras.sh)
+wf-recorder
+waydroid
+timeshift

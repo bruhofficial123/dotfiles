@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Toggle screen recording (like Win+Alt+R / macOS Cmd+Shift+5 record).
+# First press: pick a region (or click a screen) and record. Second press: stop and save.
+set -uo pipefail
+dir="$HOME/Videos/Recordings"; mkdir -p "$dir"
+if pkill -INT -x wf-recorder; then
+    sleep 0.5
+    last=$(ls -t "$dir" | head -1)
+    notify-send -a "Screen Recording" -i media-record "Recording saved" "$dir/$last"
+    exit 0
+fi
+command -v wf-recorder >/dev/null || { notify-send -a "Screen Recording" "wf-recorder is not installed" "Run ~/dotfiles/setup/05-extras.sh"; exit 1; }
+g=$(slurp -o) || exit 0
+file="$dir/Recording-$(date +%Y-%m-%d_%H-%M-%S).mp4"
+notify-send -a "Screen Recording" -i media-record "Recording…" "Press Super+Alt+R again to stop"
+exec wf-recorder -g "$g" -f "$file" -c libx264 -p preset=veryfast -p crf=23 >/dev/null 2>&1

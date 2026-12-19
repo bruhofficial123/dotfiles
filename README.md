@@ -19,6 +19,11 @@ Plasma stays installed as a fallback session.
 - Full screen (Super+F / F11 / 4-finger up) moves the app to its own desktop, like macOS; it goes back when you leave full screen
 - Trackpad: 3-finger left/right switches desktops, 4-finger pinch opens the launcher; 4 fingers up/down/left = fullscreen/close/float
 - Traffic-light title bars (hyprbars), Mission Center, Quick Look (Sushi): `bash setup/03-macos-windows-features.sh`
+- One title bar per window: GTK and Chromium/Electron apps keep their own bar (no hyprbars on top); GTK buttons are macOS traffic lights on the left (`~/.config/gtk-*/macos-buttons.css`)
+- Text from screen (Live Text / PowerToys Text Extractor): Super+Shift+T, drag a box, text is copied
+- Screen recording: Super+Alt+R to start/stop, saved in ~/Videos/Recordings
+- Clipboard history Super+V, emoji Super+period, color picker Super+P, task manager Ctrl+Shift+Esc, Quick Look in Dolphin's right-click menu
+- Android apps (Waydroid), Windows apps (Bottles), Time Machine-style backups (Timeshift): `bash setup/05-extras.sh`
 
 ## Restore
     git clone https://github.com/bruhofficial123/dotfiles ~/dotfiles && bash ~/dotfiles/install.sh

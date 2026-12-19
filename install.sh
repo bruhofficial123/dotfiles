@@ -15,5 +15,6 @@ find . -type f | while read -r f; do
   mkdir -p "$(dirname "$t")"; cp -a "$f" "$t"
 done
 sed -i "s|__HOME__/|$HOME/|g" "$HOME/.config/qt6ct/qt6ct.conf"
-chmod +x "$HOME/.local/bin/livewall"; fc-cache -f >/dev/null
+for d in gtk-3.0 gtk-4.0; do grep -qs macos-buttons "$HOME/.config/$d/gtk.css" || printf '\n@import url("macos-buttons.css");\n' >> "$HOME/.config/$d/gtk.css"; done
+chmod +x "$HOME/.local/bin/livewall" "$HOME/.local/bin/textgrab" "$HOME/.local/bin/screenrec"; fc-cache -f >/dev/null
 echo "Done. Old files backed up to $BK. Log out and pick 'Hyprland (uwsm-managed)'."

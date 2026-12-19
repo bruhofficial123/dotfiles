@@ -14,9 +14,13 @@ c .config/fontconfig/fonts.conf
 c .config/starship.toml
 c .config/chrome-flags.conf
 c .config/fish/config.fish
+c .config/gtk-3.0/macos-buttons.css
+c .config/gtk-4.0/macos-buttons.css
 c .config/xdg-desktop-portal 2>/dev/null || true
 c .config/Code/User/settings.json
 c .local/bin/livewall
+c .local/bin/textgrab
+c .local/bin/screenrec
 c .local/share/kio/servicemenus/quicklook.desktop
 c Pictures/Wallpapers/Tahoe-Glass-Dark.png
 # make home-dir paths portable

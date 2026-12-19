@@ -80,6 +80,10 @@ local function code(d) return "code:" .. (9 + d) end
 hl.bind(mainMod .. " + SHIFT + " .. code(3), hl.dsp.exec_cmd(noct .. "screenshot-fullscreen"))
 hl.bind(mainMod .. " + SHIFT + " .. code(4), hl.dsp.exec_cmd(noct .. "screenshot-region"))
 hl.bind(mainMod .. " + SHIFT + " .. code(5), hl.dsp.exec_cmd(noct .. "screenshot-annotate"))
+-- Text from screen (macOS Live Text / PowerToys Text Extractor): drag a box, text goes to the clipboard
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/textgrab"))
+-- Screen recording (Windows Win+Alt+R): press to pick a region or click a screen, press again to stop
+hl.bind(mainMod .. " + ALT + R",   hl.dsp.exec_cmd(os.getenv("HOME") .. "/.local/bin/screenrec"))
 
 ------------------------------
 ---- macOS trackpad ----------
@@ -178,4 +182,34 @@ if hl.plugin and hl.plugin.hyprbars then
         bg_color = "rgb(28c840)", fg_color = "rgb(004d00)", size = 13, icon = "",
         action = [[hyprctl dispatch 'hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })']],
     })
+
+    -- One title bar per window: GTK apps (Wayland) and Chromium/Electron apps draw their own
+    -- title bar with buttons, so hyprbars would stack a second one on top. They get tagged "csd"
+    -- when they open, and hyprbars skips tagged windows. Qt/KDE apps, kitty, mpv keep the bar.
+    local function drawsOwnTitlebar(w)
+        local f = w.pid and io.open("/proc/" .. w.pid .. "/maps", "r")
+        if not f then return false end
+        local maps = f:read("a")
+        f:close()
+        local has = function(s) return maps:find(s, 1, true) ~= nil end
+        if has("icudtl.dat") or has("libcef") then return true end            -- Chromium / Electron
+        local qt = has("libQt6Gui") or has("libQt5Gui")                        -- Qt apps may load GTK for theming
+        return has("libgtk") and not qt and not w.xwayland
+    end
+
+    local function tagCsd(w)
+        if w and w.address and drawsOwnTitlebar(w) then
+            hl.dispatch(hl.dsp.window.tag({ tag = "+csd", window = "address:" .. w.address }))
+        end
+    end
+
+    hl.window_rule({ name = "csd-no-hyprbar", match = { tag = "csd" }, ["hyprbars:no_bar"] = true })
+    -- Apps that draw their own bar but can't be detected (e.g. Steam's 32-bit client)
+    hl.window_rule({
+        name  = "csd-no-hyprbar-known",
+        match = { class = "^(steam|spotify|Spotify|code|Code|com\\.microsoft\\.VSCode|vesktop|discord|firefox|google-chrome|chromium|brave-browser|heroic|obsidian)$" },
+        ["hyprbars:no_bar"] = true,
+    })
+    hl.on("window.open", tagCsd)
+    for _, w in ipairs(hl.get_windows() or {}) do tagCsd(w) end   -- windows already open on reload
 end

@@ -1,0 +1,46 @@
+/* macOS-style traffic lights for GTK apps that draw their own title bar.
+   Imported from gtk.css (Noctalia keeps extra lines there). Part of ~/dotfiles. */
+
+/* GTK4 / libadwaita */
+windowcontrols > button,
+/* GTK3 (adw-gtk3) */
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-width: 14px;
+  min-height: 14px;
+  margin: 0 3px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border: none;
+}
+
+windowcontrols > button > image,
+headerbar button.titlebutton > image,
+.titlebar button.titlebutton > image {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 1px;
+  border-radius: 9999px;
+  background-color: #ff5f57;
+  color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+windowcontrols > button.minimize > image,
+headerbar button.titlebutton.minimize > image,
+.titlebar button.titlebutton.minimize > image { background-color: #febc2e; }
+
+windowcontrols > button.maximize > image,
+headerbar button.titlebutton.maximize > image,
+.titlebar button.titlebutton.maximize > image { background-color: #28c840; }
+
+/* Symbols appear on hover, like macOS */
+windowcontrols:hover > button > image,
+headerbar:hover button.titlebutton > image,
+.titlebar:hover button.titlebutton > image { color: rgba(0, 0, 0, 0.55); }
+
+/* Grey when the window is in the background */
+windowcontrols > button:backdrop:not(:hover) > image,
+headerbar button.titlebutton:backdrop:not(:hover) > image,
+.titlebar button.titlebutton:backdrop:not(:hover) > image { background-color: rgba(128, 128, 128, 0.35); }

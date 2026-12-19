@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Grab text from a screen region (like macOS Live Text / PowerToys Text Extractor) -> clipboard
+set -euo pipefail
+g=$(slurp) || exit 0
+text=$(grim -g "$g" - | tesseract - - 2>/dev/null | sed -e 's/[[:space:]]*$//' | sed '/./,$!d')
+if [[ -z $text ]]; then notify-send -a "Text Grab" -i scanner "No text found"; exit 0; fi
+printf '%s' "$text" | wl-copy
+notify-send -a "Text Grab" -i edit-copy "Copied text" "$(printf '%s' "$text" | head -c 120)"
