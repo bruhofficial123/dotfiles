@@ -210,6 +210,7 @@ if hl.plugin and hl.plugin.hyprbars then
         match = { class = "^(steam|spotify|Spotify|code|Code|com\\.microsoft\\.VSCode|vesktop|discord|firefox|google-chrome|chromium|brave-browser|heroic|obsidian)$" },
         ["hyprbars:no_bar"] = true,
     })
-    hl.on("window.open", tagCsd)
+    hl.on("window.open_early", tagCsd)   -- before the window is shown, so no bar flashes in
+    hl.on("window.open", tagCsd)         -- fallback; adding a tag twice is harmless
     for _, w in ipairs(hl.get_windows() or {}) do tagCsd(w) end   -- windows already open on reload
 end
