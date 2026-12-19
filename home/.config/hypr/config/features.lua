@@ -186,31 +186,61 @@ if hl.plugin and hl.plugin.hyprbars then
     -- One title bar per window: GTK apps (Wayland) and Chromium/Electron apps draw their own
     -- title bar with buttons, so hyprbars would stack a second one on top. They get tagged "csd"
     -- when they open, and hyprbars skips tagged windows. Qt/KDE apps, kitty, mpv keep the bar.
+    -- Apps that ask the compositor for a title bar, so they keep hyprbars' traffic lights:
+    -- VS Code (window.titleBarStyle = native) and GTK apps without a header bar.
+    -- (On Wayland GTK ignores GTK_CSD, so these can't be told apart from header-bar GTK apps
+    -- automatically.) Add an app's class here if it opens with no title bar at all.
+    local keepBar = {}
+    for _, c in ipairs({
+        "com.microsoft.VSCode", "code", "Code",
+        "nwg-look", "nm-connection-editor", "org.pulseaudio.pavucontrol", "pavucontrol",
+        "blueman-manager", "blueman-adapters", "gparted", "GParted", "virt-manager", "gimp", "Gimp",
+        "org.inkscape.Inkscape", "Inkscape", "lxappearance", "qt5ct", "xfce4-terminal",
+        "galculator", "yad",
+    }) do keepBar[c] = true end
+
     local function drawsOwnTitlebar(w)
+        if keepBar[w.class] or keepBar[w.initial_class] then return false end
         local f = w.pid and io.open("/proc/" .. w.pid .. "/maps", "r")
         if not f then return false end
         local maps = f:read("a")
         f:close()
         local has = function(s) return maps:find(s, 1, true) ~= nil end
-        if has("icudtl.dat") or has("libcef") then return true end            -- Chromium / Electron
+        -- Chromium/Electron apps usually ask for a compositor title bar; the ones that draw
+        -- their own are matched by class in the rule below instead
+        if has("icudtl.dat") or has("libcef") then return false end
         local qt = has("libQt6Gui") or has("libQt5Gui")                        -- Qt apps may load GTK for theming
         return has("libgtk") and not qt and not w.xwayland
     end
 
+    local function hasCsdTag(w)
+        local t = w.tags
+        if type(t) == "table" then
+            for _, v in ipairs(t) do if v == "csd" then return true end end
+            return false
+        end
+        return type(t) == "string" and (" " .. t .. " "):find("[%s,]csd[%s,]") ~= nil
+    end
+
     local function tagCsd(w)
-        if w and w.address and drawsOwnTitlebar(w) then
+        if not (w and w.address) then return end
+        local own = drawsOwnTitlebar(w)
+        if own and not hasCsdTag(w) then
             hl.dispatch(hl.dsp.window.tag({ tag = "+csd", window = "address:" .. w.address }))
+        elseif not own and hasCsdTag(w) then
+            hl.dispatch(hl.dsp.window.tag({ tag = "-csd", window = "address:" .. w.address }))
         end
     end
 
     hl.window_rule({ name = "csd-no-hyprbar", match = { tag = "csd" }, ["hyprbars:no_bar"] = true })
-    -- Apps that draw their own bar but can't be detected (e.g. Steam's 32-bit client)
+    -- Chromium-based apps that draw their own title bar with buttons (browsers, Chrome web apps,
+    -- Claude desktop, Steam, Obsidian). Electron apps NOT listed here get the traffic lights.
     hl.window_rule({
         name  = "csd-no-hyprbar-known",
-        match = { class = "^(steam|spotify|Spotify|code|Code|com\\.microsoft\\.VSCode|vesktop|discord|firefox|google-chrome|chromium|brave-browser|heroic|obsidian)$" },
+        match = { class = "^(google-chrome|Google-chrome|chromium|brave-browser|microsoft-edge|vivaldi-stable|chrome-.*|com\\.anthropic\\.Claude|Claude|steam|obsidian)$" },
         ["hyprbars:no_bar"] = true,
     })
     hl.on("window.open_early", tagCsd)   -- before the window is shown, so no bar flashes in
-    hl.on("window.open", tagCsd)         -- fallback; adding a tag twice is harmless
+    hl.on("window.open", tagCsd)         -- fallback
     for _, w in ipairs(hl.get_windows() or {}) do tagCsd(w) end   -- windows already open on reload
 end

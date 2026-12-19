@@ -9,7 +9,7 @@
   "workbench.list.smoothScrolling": true,
   "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font",
   "terminal.integrated.smoothScrolling": true,
-  "window.titleBarStyle": "custom",
+  "window.titleBarStyle": "native",
   "window.commandCenter": true,
-  "workbench.colorTheme": "Default Dark Modern"
+  "workbench.colorTheme": "Dark Modern"
 }
