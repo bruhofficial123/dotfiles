@@ -60,3 +60,4 @@ sushi
 wf-recorder
 waydroid
 timeshift
+wtype

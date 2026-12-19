@@ -9,8 +9,8 @@
 set -euo pipefail
 [[ $EUID -ne 0 ]] || { echo "Run without sudo: bash $0"; exit 1; }
 
-echo ">>> Installing wf-recorder, Waydroid, Timeshift"
-sudo pacman -S --needed wf-recorder waydroid timeshift
+echo ">>> Installing wf-recorder, Waydroid, Timeshift, wtype (menu-bar shortcut menus)"
+sudo pacman -S --needed wf-recorder waydroid timeshift wtype
 
 echo ">>> Installing Bottles (run Windows apps) from Flathub"
 flatpak install -y flathub com.usebottles.bottles
