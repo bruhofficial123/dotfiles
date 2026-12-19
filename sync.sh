@@ -21,6 +21,9 @@ c .config/Code/User/settings.json
 c .local/bin/livewall
 c .local/bin/textgrab
 c .local/bin/screenrec
+c .local/bin/about-this-pc
+c .local/bin/rice-patch-plugins
+c .config/ghostty/config.ghostty
 c .local/share/kio/servicemenus/quicklook.desktop
 c Pictures/Wallpapers/Tahoe-Glass-Dark.png
 # make home-dir paths portable

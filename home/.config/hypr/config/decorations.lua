@@ -45,9 +45,11 @@ hl.config({
         },
         blur = {
             enabled = true,
-            size = 5,
-            passes = 1,          -- light blur: 1 pass keeps the Intel iGPU happy
+            size = 7,
+            passes = 3,          -- frosted like macOS menus; Arc iGPU (Core Ultra 7) handles it
             vibrancy = 0.20,     -- "Liquid Glass" color pop
+            contrast = 0.95,
+            brightness = 0.85,   -- slightly darker glass keeps text readable over busy windows
             noise = 0.01,
             new_optimizations = true,
             xray = true,         -- blur only the wallpaper behind windows (cheaper)

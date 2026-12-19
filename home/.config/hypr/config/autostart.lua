@@ -4,6 +4,8 @@
 hl.on("hyprland.start", function ()
     hl.exec_cmd("dbus-update-activation-environment --systemd --all")
     hl.exec_cmd("noctalia")
+    -- Re-apply rice tweaks to the Global Menu plugin (white app name, floating popup)
+    hl.exec_cmd("sh -c 'sleep 6; $HOME/.local/bin/rice-patch-plugins'")
     -- Load hyprpm plugins (hyprbars traffic lights), then re-read config so their settings apply
     hl.exec_cmd("sh -c 'command -v hyprpm >/dev/null && hyprpm reload -n && hyprctl reload'")
     hl.exec_cmd("xhost +SI:localuser:root")

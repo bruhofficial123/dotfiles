@@ -19,6 +19,9 @@ Plasma stays installed as a fallback session.
 - Full screen (Super+F / F11 / 4-finger up) moves the app to its own desktop, like macOS; it goes back when you leave full screen
 - Trackpad: 3-finger left/right switches desktops, 4-finger pinch opens the launcher; 4 fingers up/down/left = fullscreen/close/float
 - Traffic-light title bars (hyprbars), Mission Center, Quick Look (Sushi): `bash setup/03-macos-windows-features.sh`
+- Menu bar like Tahoe: Apple menu (About This PC, System Settings, App Store, Force Quit, Sleep/Restart/Shut Down with confirm, Lock, Log Out; `noctalia-plugins/apple-menu`), bold app name + the app's real File/Edit/View menus (Global Menu plugin), desktop dots, Spotlight and Control Center icons, click the clock for Notification Center
+- Desktops behave like macOS Spaces (only the ones in use exist); Mission Control says "Desktop N"
+- Frosted glass everywhere: menus, Control Center, Spotlight and the dock blur what's behind them
 - One title bar per window: GTK and Chromium/Electron apps keep their own bar (no hyprbars on top); GTK buttons are macOS traffic lights on the left (`~/.config/gtk-*/macos-buttons.css`)
 - Text from screen (Live Text / PowerToys Text Extractor): Super+Shift+T, drag a box, text is copied
 - Screen recording: Super+Alt+R to start/stop, saved in ~/Videos/Recordings
@@ -28,10 +31,11 @@ Plasma stays installed as a fallback session.
 ## Restore
     git clone https://github.com/bruhofficial123/dotfiles ~/dotfiles && bash ~/dotfiles/install.sh
 
-After the first login, enable the Noctalia plugins:
+After the first login, enable the Noctalia plugins (install.sh does this when run inside Hyprland):
 
-    noctalia msg plugins enable omerfuyar/overview
-    noctalia msg plugins enable fr4j4/hyprland-minimize
+    noctalia msg plugins source add rice path ~/dotfiles/noctalia-plugins
+    for p in omerfuyar/overview fr4j4/hyprland-minimize amancode22/global-menu rice/apple-menu; do noctalia msg plugins enable $p; done
+    ~/.local/bin/rice-patch-plugins
 
 ## Update everything
     bash ~/dotfiles/setup/04-update.sh   # packages, AUR, flatpaks, hyprbars rebuild, Spicetify, reboot check

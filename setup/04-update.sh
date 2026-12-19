@@ -20,6 +20,10 @@ if [[ "$(pacman -Q hyprland 2>/dev/null)" != "$hypr_before" ]] && command -v hyp
   hyprpm update || echo "!!! hyprpm update failed; traffic lights may be missing until it succeeds"
 fi
 
+echo ">>> Updating Noctalia plugins and re-applying the rice's Global Menu tweaks"
+noctalia msg plugins update community >/dev/null 2>&1 || true
+"$HOME/.local/bin/rice-patch-plugins"
+
 if command -v spicetify >/dev/null; then
   echo ">>> Re-applying Spicetify (Spotify updates undo it)"
   spicetify backup apply || spicetify restore backup apply || echo "!!! spicetify failed"

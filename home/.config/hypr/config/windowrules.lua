@@ -122,7 +122,13 @@ hl.layer_rule({
     namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd|window-switcher)$",
   },
   no_anim = true,
-  ignore_alpha = 0.5,
+  -- Glass panels/dock are 20-40% opaque: blur everything above 3% alpha (0.5 skipped them,
+  -- so menus looked see-through). xray off: blur what is really behind, like macOS menus.
+  ignore_alpha = 0.03,
+  xray = false,
   blur = true,
   blur_popups = true,
 })
+
+-- Apple menu > About This PC
+hl.window_rule({ match = { class = "^(about-this-pc)$" }, float = true, center = true, size = { 820, 470 } })

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Re-apply the rice's tweaks to community Noctalia plugins (an update or re-enable restores the
+# original files). Safe to run any number of times. Runs at login and from setup/04-update.sh.
+P="$HOME/.local/state/noctalia/plugins/materialized/community"
+changed=0
+
+# Global Menu
+G="$P/global-menu"
+if [[ -d $G ]]; then
+    # white app name in the menu bar, like macOS (the plugin only offers accent colours)
+    if ! grep -q 'rice: white' "$G/entries/widget.luau"; then
+        sed -i 's|color = appActive and litForeground() or accentRole(),|color = appActive and litForeground() or "on_surface", -- rice: white app name like macOS|' "$G/entries/widget.luau" && changed=1
+    fi
+    # floating popup: attached panels take the transparent menu bar's background and look see-through
+    if grep -qE '^placement *= *"attached"' "$G/plugin.toml"; then
+        sed -i 's|^placement *= *"attached".*|placement   = "floating"  # rice: attached panels inherit the transparent bar|' "$G/plugin.toml" && changed=1
+    fi
+fi
+
+# Overview -> Mission Control wording, like macOS
+O="$P/overview/translations/en.json"
+if [[ -f $O ]] && grep -q '"Workspace {name}"' "$O"; then
+    sed -i 's|"Workspace {name}"|"Desktop {name}"|; s|"title": "Overview"|"title": "Mission Control"|; s|Drag it onto a workspace to move it.|Drag it onto a desktop to move it there.|' "$O" && changed=1
+fi
+
+if [[ $changed == 1 ]] && command -v noctalia >/dev/null; then
+    noctalia msg config-reload >/dev/null 2>&1
+fi
+exit 0

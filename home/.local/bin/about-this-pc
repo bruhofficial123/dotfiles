@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# "About This PC" window for the Apple menu: a small floating kitty showing system info.
+exec kitty --class about-this-pc --title "About This PC" \
+    -o confirm_os_window_close=0 -o window_padding_width=24 -o cursor_trail=0 \
+    sh -c 'fastfetch --logo-padding-top 1; printf "\033[?25l"; sleep infinity'

@@ -1,0 +1,22 @@
+# Apple menu for the rice: the Apple logo in the menu bar opens a macOS-style
+# drop-down (About This PC, System Settings, App Store, Force Quit, Sleep,
+# Restart, Shut Down, Lock Screen, Log Out).
+id = "rice/apple-menu"
+name = "Apple Menu"
+version = "1.0.0"
+plugin_api = 26
+author = "rice"
+license = "MIT"
+icon = "brand-apple"
+description = "macOS-style Apple menu with system and power actions."
+tags = ["panel", "system"]
+
+[[panel]]
+id = "menu"
+entry = "panel.luau"
+width = 260
+height = 316
+placement = "floating"
+open_near_click = true
+keyboard_focus = "exclusive"
+capture_keys = ["Up", "Down", "Return", "Escape"]

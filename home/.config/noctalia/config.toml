@@ -26,21 +26,10 @@ auto_hide_delay_ms = 400
 auto_hide_reserve_space = true
 show_on_workspace_switch = true
 
-start  = [ "launcher", "active_window" ]
+start  = [ "launcher", "appmenu" ]
 center = [ "workspaces" ]
-end    = [ "tray", "group:more", "volume", "network", "battery", "clock" ]
+end    = [ "tray", "volume", "network", "battery", "spotlight", "control-center", "clock" ]
 
-    # Hover-expand group: shows only its first icon; hovering unfolds the rest.
-    [[bar.default.capsule_group]]
-    id = "more"
-    members = [ "control-center", "notifications", "sysmon_cpu", "sysmon_ram", "temp", "session" ]
-    accordion = true
-    accordion_delay_ms = 120
-    accordion_duration = 260
-    border = ""
-    fill = "surface_container"
-    opacity = 0.0
-    padding = 4.0
 
 # ── Dock: Liquid Glass pill, auto-hide, macOS magnification ──
 [dock]
@@ -112,8 +101,9 @@ settings_show_advanced = true
     shadow = true
     launcher_placement = "floating"
     launcher_position = "center"
-    control_center_placement = "attached"
+    control_center_placement = "floating"
     open_near_click_control_center = true
+    wallpaper_placement = "floating"
     session_placement = "floating"
     session_position = "center"
 
@@ -179,19 +169,40 @@ gpu_poll_seconds = 3
 glyph = "brand-apple"
 color = "on_surface"
 
+    [widget.launcher.actions]
+    left = "panel-toggle rice/apple-menu:menu"
+
+# macOS app menus (bold app name + File/Edit/View…), from the Global Menu plugin
+[widget.appmenu]
+type = "amancode22/global-menu:menubar"
+
 [widget.active_window]
 show_empty_label = false
 
+# Desktops as quiet dots (only the ones with windows), not numbers 1-10
 [widget.workspaces]
-style = "minimal"
-show_labels = true
-labels_only_when_occupied = false
+show_labels = false
 capsule = false
+pill_scale = 0.55
+focused_color = "on_surface"
+occupied_color = "on_surface_variant"
+empty_color = "outline_variant"
 [widget.tray]
 drawer = true
 capsule = false
 
+# Spotlight: magnifier opens the launcher (same as Super+Space)
+[widget.spotlight]
+type = "custom_button"
+glyph = "search"
+color = "on_surface"
+
+    [widget.spotlight.actions]
+    left = "panel-toggle launcher"
+
 [widget.control-center]
+type = "control-center"
+glyph = "adjustments-horizontal"
 color = "on_surface"
 
 [widget.notifications]
@@ -230,9 +241,13 @@ show_label = false
 color = "on_surface"
 show_label = false
 
+# Date and time: click opens Notification Center, like macOS
 [widget.clock]
 color = "on_surface"
 format = "{:%a %d %b  %I:%M %p}"
+
+    [widget.clock.actions]
+    left = "panel-toggle control-center notifications"
 
 # ── Notifications: glass cards top-right under the menu bar ──
 [notification]
