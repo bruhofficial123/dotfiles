@@ -24,7 +24,7 @@ hover_highlight = true
 auto_hide = true
 auto_hide_delay_ms = 400
 auto_hide_reserve_space = true
-show_on_workspace_switch = true
+show_on_workspace_switch = false
 
 start  = [ "launcher", "appmenu" ]
 center = [ "workspaces" ]
