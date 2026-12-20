@@ -77,7 +77,7 @@ transition_duration = 900
 directory = "~/Pictures/Wallpapers"
 
 [wallpaper.default]
-path = "~/Pictures/Wallpapers/Tahoe-Glass-Dark.png"
+path = "~/Pictures/Wallpapers/Bubble-Nebula-Hubble.jpg"
 
 [shell]
 font_family = "Inter"

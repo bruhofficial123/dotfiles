@@ -9,7 +9,7 @@ Plasma stays installed as a fallback session.
 - Colors generated from the wallpaper (Noctalia `theme.source = "wallpaper"`)
 - Inter UI font, JetBrains Mono Nerd Font for code, Papirus-Dark icons, Bibata-Modern-Classic cursor
 - kitty with cursor trail, Starship "pure" prompt, fastfetch
-- `livewall <video>` / `livewall off`: mpvpaper live wallpaper whose colors drive the theme
+- `livewall <video>` / `livewall off`: mpvpaper live wallpaper whose colors drive the theme; it resumes after login (`livewall restore` in autostart), `off` returns to the static wallpaper
 
 ### macOS + Windows extras (`config/features.lua`)
 - Mission Control: Super+O or 3-finger swipe up (Noctalia plugin `omerfuyar/overview`)
@@ -29,8 +29,8 @@ Plasma stays installed as a fallback session.
 - Android apps (Waydroid), Windows apps (Bottles), Time Machine-style backups (Timeshift): `bash setup/05-extras.sh`
 
 ## Restore
-Wallpapers are not in this repo. Put your own at `~/Pictures/Wallpapers/Tahoe-Glass-Dark.png` (the default in
-`noctalia/config.toml`), or pick one in Noctalia's wallpaper settings; colors follow whatever you choose.
+Wallpapers are not in this repo. `bash setup/08-wallpapers.sh` downloads the space set (NASA/ESA, CC BY 4.0);
+the static default in `noctalia/config.toml` is `Bubble-Nebula-Hubble.jpg`. Colors follow whatever wallpaper is set.
 
     git clone https://github.com/bruhofficial123/dotfiles ~/dotfiles && bash ~/dotfiles/install.sh
 
@@ -45,6 +45,12 @@ WhiteSur theme from [vinceliuice/grub2-themes](https://github.com/vinceliuice/gr
 background, in `system/grub/` (`default-grub` = this machine's `/etc/default/grub`). Windows + CachyOS entries via os-prober.
 
     bash ~/dotfiles/setup/06-grub-theme.sh   # backs up /etc/default/grub, sets GRUB_THEME + GRUB_GFXMODE, runs grub-mkconfig
+
+Boot splash: Plymouth theme `tahoe` (white CachyOS logo + small spinner on black, `system/plymouth/tahoe`).
+
+    bash ~/dotfiles/setup/07-plymouth.sh     # backs up, sets the theme, rebuilds linux-cachyos initramfs (--all: every kernel)
+
+Spotify: spicetify + Comfy theme, Mono scheme, script pinned locally: `bash setup/02-spicetify.sh` (log into Spotify first)
 
 ## Update everything
     bash ~/dotfiles/setup/04-update.sh   # packages, AUR, flatpaks, hyprbars rebuild, Spicetify, reboot check
