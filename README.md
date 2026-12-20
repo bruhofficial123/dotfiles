@@ -37,6 +37,12 @@ After the first login, enable the Noctalia plugins (install.sh does this when ru
     for p in omerfuyar/overview fr4j4/hyprland-minimize amancode22/global-menu rice/apple-menu; do noctalia msg plugins enable $p; done
     ~/.local/bin/rice-patch-plugins
 
+### Boot menu (GRUB)
+WhiteSur theme from [vinceliuice/grub2-themes](https://github.com/vinceliuice/grub2-themes) (GPL-3.0) with a native 1920x1200
+background, in `system/grub/` (`default-grub` = this machine's `/etc/default/grub`). Windows + CachyOS entries via os-prober.
+
+    bash ~/dotfiles/setup/06-grub-theme.sh   # backs up /etc/default/grub, sets GRUB_THEME + GRUB_GFXMODE, runs grub-mkconfig
+
 ## Update everything
     bash ~/dotfiles/setup/04-update.sh   # packages, AUR, flatpaks, hyprbars rebuild, Spicetify, reboot check
 

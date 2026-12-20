@@ -28,4 +28,11 @@ c .local/share/kio/servicemenus/quicklook.desktop
 c Pictures/Wallpapers/Tahoe-Glass-Dark.png
 # make home-dir paths portable
 sed -i "s|$HOME/|__HOME__/|g" "$R/home/.config/qt6ct/qt6ct.conf"
-echo "synced into $R/home"
+# GRUB boot menu (WhiteSur theme + /etc/default/grub), restored by setup/06-grub-theme.sh
+if [[ -f /usr/share/grub/themes/whitesur/theme.txt ]]; then
+  mkdir -p "$R/system/grub/themes"
+  cp /etc/default/grub "$R/system/grub/default-grub"
+  rsync -a --delete --exclude LICENSE.grub2-themes /usr/share/grub/themes/whitesur/ "$R/system/grub/themes/whitesur/" 2>/dev/null \
+    || cp -r /usr/share/grub/themes/whitesur/. "$R/system/grub/themes/whitesur/"
+fi
+echo "synced into $R/home and $R/system"
