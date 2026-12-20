@@ -29,6 +29,9 @@ Plasma stays installed as a fallback session.
 - Android apps (Waydroid), Windows apps (Bottles), Time Machine-style backups (Timeshift): `bash setup/05-extras.sh`
 
 ## Restore
+Wallpapers are not in this repo. Put your own at `~/Pictures/Wallpapers/Tahoe-Glass-Dark.png` (the default in
+`noctalia/config.toml`), or pick one in Noctalia's wallpaper settings; colors follow whatever you choose.
+
     git clone https://github.com/bruhofficial123/dotfiles ~/dotfiles && bash ~/dotfiles/install.sh
 
 After the first login, enable the Noctalia plugins (install.sh does this when run inside Hyprland):

@@ -25,7 +25,6 @@ c .local/bin/about-this-pc
 c .local/bin/rice-patch-plugins
 c .config/ghostty/config.ghostty
 c .local/share/kio/servicemenus/quicklook.desktop
-c Pictures/Wallpapers/Tahoe-Glass-Dark.png
 # make home-dir paths portable
 sed -i "s|$HOME/|__HOME__/|g" "$R/home/.config/qt6ct/qt6ct.conf"
 # GRUB boot menu (WhiteSur theme + /etc/default/grub), restored by setup/06-grub-theme.sh
